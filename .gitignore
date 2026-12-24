@@ -1,0 +1,16 @@
+# Your key, never upload
+.env
+.env.*
+*.key
+# Your profile, choices, decks and results
+profile.json
+settings.json
+data/
+work/
+outputs/
+share/
+# Clutter
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

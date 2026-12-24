@@ -1,0 +1,42 @@
+First Look
+==========
+Give it a startup's pitch deck (PDF). It researches the claims on the web and
+shows a one-page result that answers two separate questions: is it a good
+company, and does it fit you? Behind it is a full research memo where you can
+check every line, and 10 questions for the founders.
+
+BEFORE YOU START
+1. You need a Mac. Install Python first, from https://www.python.org/downloads/
+   (3.10 or newer). If macOS offers "command line developer tools" instead,
+   cancel that and use the link.
+2. You need your own Anthropic API key: https://platform.claude.com
+   Add some credit under Billing, set a monthly spend limit, then create a key.
+   A deck costs about $3, and each run stops at about $5.
+
+SET UP
+1. Move this folder somewhere permanent, such as Documents.
+2. Double-click "Start First Look.command". The first start takes a few minutes.
+   Keep the small Terminal window open while you use it.
+3. If macOS blocks it because it came from the internet, and you trust the
+   person who sent it: open System Settings > Privacy & Security, scroll down,
+   and click Open Anyway.
+4. On the page, paste your API key and press Save.
+5. Give it your fund's website, or paste a few lines about how you invest. It
+   fills in a profile for you to check and correct. Then add a deck.
+
+IF SOMETHING GOES WRONG
+- "Your Anthropic account has no credit": add credit under Billing, then click
+  "Continue from where it stopped". Finished steps aren't paid for again.
+- A run stops halfway, or your Mac goes to sleep: open the page and click
+  "Continue from where it stopped". Each time, it can spend up to about $5 more.
+- "Paused" with a dealbreaker: the deck breaks one of your own rules. It stopped
+  before the costly research. Click "Continue anyway" if you still want the result.
+- "Check this before relying on it": it broke one of its own quality rules, which
+  are listed on the page. It is still usable, but check those points first.
+
+GOOD TO KNOW
+- Your key, profile and decks stay in this folder. Decks are sent to Anthropic
+  to be read, and the company is looked up by name on the web.
+- It's a first draft by an AI. Check key figures before relying on them.
+- Optional: to add it to Finder's right-click menu, open Terminal in this folder
+  and run: .venv/bin/python -m src.install_quick_action

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>First Look</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+  :root { --forest: #0f3d2e; --green: #00a862; --ink: #0b0b10; --muted: #3d4540; --line: #e3e8e5; --edge: #c9d3cd; --mint: #eafaf2; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.5 Inter, system-ui, -apple-system, sans-serif; }
+  h1, h2, h3, .brand, legend, .dropname { font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.15; }
+  h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin: 0; }
+  h2, legend { font-size: 20px; margin: 0 0 12px; font-weight: 700; }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--forest); } a:hover { color: var(--green); }
+  .bar { background: var(--forest); color: #fff; padding: 18px 56px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 700; font-size: 24px; }
+  .bar .right { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 15px; }
+  .chip { background: #1c5a45; padding: 8px 14px; border-radius: 999px; }
+  .bar button.link { color: #bff2d9; }
+  main { max-width: 1280px; margin: 0 auto; padding: 48px 56px 80px; }
+  #work { display: flex; flex-wrap: wrap; gap: 48px; }
+  .left { flex: 2 1 560px; display: flex; flex-direction: column; gap: 24px; }
+  .right-side { flex: 1 1 340px; display: flex; flex-direction: column; gap: 28px; }
+  .lead { font-size: 17px; color: var(--muted); max-width: 620px; margin: 0; }
+  #drop { border: 2px dashed var(--forest); border-radius: 20px; background: var(--mint); padding: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; cursor: pointer; }
+  #drop.over, #drop:focus-within { border-color: var(--green); }
+  #drop.off { opacity: .55; cursor: default; }
+  #drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .dropname { display: block; font-weight: 700; font-size: 24px; margin-bottom: 6px; }
+  .muted { color: var(--muted); }
+  .message { color: #8a1c12; margin: 0; } .message:empty { display: none; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .choice { display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--edge); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; cursor: pointer; }
+  .choice:has(input:checked) { border: 2px solid var(--forest); padding: 15px 17px; }
+  input[type=radio], input[type=checkbox] { accent-color: var(--forest); width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+  .choice b { display: block; font-weight: 600; } .choice small { display: block; font-size: 14px; color: var(--muted); }
+  .recent { border-top: 1px solid var(--line); padding: 12px 0; display: flex; flex-direction: column; gap: 6px; }
+  .recent .name { font-weight: 600; overflow-wrap: anywhere; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+  .badge { padding: 3px 10px; border-radius: 999px; background: #eef1ef; color: var(--muted); }
+  .badge.good { background: #c8f1dc; color: #0b4d31; } .badge.watch { background: #ffe9b3; color: #6b4a00; } .badge.bad { background: #ffd9d6; color: #8a1c12; }
+  .detail { font-size: 14px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+  .detail.warn { color: #8a5a00; }
+  #keynote { margin: -8px 0 12px; } #saved:not(:empty) { margin-top: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  button.link { color: var(--forest); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  button.main { font: 600 16px Inter, system-ui, sans-serif; color: #fff; background: var(--forest); border: 0; border-radius: 12px; padding: 12px 20px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .form { max-width: 760px; margin: 0 auto; }
+  .card { border: 1px solid var(--edge); border-radius: 14px; padding: 18px; margin-bottom: 12px; }
+  .field { display: block; margin-bottom: 14px; }
+  .field > span { display: block; font-weight: 600; margin-bottom: 4px; }
+  .field small { font-weight: 400; color: var(--muted); font-size: 14px; }
+  input[type=text], input[type=password], textarea { width: 100%; padding: 9px 10px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--edge); border-radius: 8px; }
+  textarea { min-height: 76px; resize: vertical; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .pick { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  #setup fieldset { margin-bottom: 16px; }
+  @media (max-width: 640px) { .bar { padding: 16px 20px; } main { padding: 28px 20px 60px; } .two { grid-template-columns: 1fr; } #drop { padding: 24px; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand">First Look</div>
+  <div class="right" id="fund" hidden>
+    <span class="chip" id="chip"></span>
+    <button class="link" type="button" id="editprofile">Edit how you invest</button>
+  </div>
+</div>
+<main>
+  <section id="work">
+    <div class="left">
+      <h1>Drop a deck. Get a first look you'd actually read.</h1>
+      <p class="lead">Researched claims, a straight answer on whether it's a good company and whether it fits you, and the questions to ask first.</p>
+      <label id="drop">
+        <input type="file" id="file" accept="application/pdf">
+        <svg width="96" height="120" viewBox="0 0 96 120" aria-hidden="true"><rect x="10" y="14" width="76" height="100" rx="8" fill="#0f3d2e" opacity=".15"/><rect x="4" y="4" width="76" height="100" rx="8" fill="#ffffff" stroke="#0f3d2e" stroke-width="3"/><rect x="16" y="20" width="40" height="8" rx="4" fill="#00a862"/><rect x="16" y="38" width="52" height="5" rx="2.5" fill="#0f3d2e" opacity=".35"/><rect x="16" y="50" width="46" height="5" rx="2.5" fill="#0f3d2e" opacity=".35"/><rect x="16" y="68" width="14" height="24" rx="2" fill="#0f3d2e"/><rect x="34" y="60" width="14" height="32" rx="2" fill="#00a862"/><rect x="52" y="74" width="14" height="18" rx="2" fill="#0f3d2e" opacity=".5"/></svg>
+        <span><span class="dropname" id="prompt">Drop a pitch deck PDF here</span><span class="muted">or click to choose one · up to 24 MB · about 10 to 15 minutes</span></span>
+      </label>
+      <p class="message" id="message" role="status"></p>
+    </div>
+    <div class="right-side">
+      <form id="settings">
+        <h2 id="paytitle">Your Anthropic API key</h2>
+        <fieldset id="choices" hidden><legend class="sr">How should runs be paid for?</legend></fieldset>
+        <div id="keybox">
+          <label class="field"><span>API key</span>
+            <input type="password" id="key" name="key" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+          </label>
+          <p class="detail" id="keynote"></p>
+          <div class="actions"><button class="main" type="submit">Save key</button> <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Get a key</a></div>
+        </div>
+        <p class="detail" id="saved" role="status"></p>
+      </form>
+      <div><h2>Recent</h2><div id="decks" class="muted">Loading</div></div>
+    </div>
+  </section>
+
+  <section id="setup" class="form" hidden>
+    <h2 id="investtitle">How you invest</h2>
+    <form id="read" class="card">
+      <h3>Start with your website</h3>
+      <p class="muted">We'll read it and fill in the form below for you to check. Takes about a minute.</p>
+      <label class="field"><span>Fund website</span><input type="text" name="url" placeholder="yourfund.com"></label>
+      <label class="field"><span>Anything else <small>(optional: your thesis in your own words)</small></span><textarea name="notes"></textarea></label>
+      <label class="field"><span>A document <small>(optional PDF)</small></span><input type="file" name="doc" accept="application/pdf"></label>
+      <div class="actions"><button class="main" type="submit">Read it for me</button> <button class="link" type="button" id="skip">Fill it in myself</button></div>
+      <p class="message" id="readmessage" role="status"></p>
+    </form>
+    <form id="profile" class="card" hidden>
+      <h3 id="profiletitle">Check this is right</h3>
+      <p class="muted" id="found"></p>
+      <div class="two">
+        <label class="field"><span>Fund or investor</span><input type="text" name="investor"></label>
+        <label class="field"><span>Type</span><input type="text" name="investor_type"></label>
+        <label class="field"><span>Stage</span><input type="text" name="stage"></label>
+        <label class="field"><span>Usual cheque</span><input type="text" name="cheque_size"></label>
+      </div>
+      <label class="field"><span>Where you invest</span><input type="text" name="geography"></label>
+      <label class="field"><span>Sectors you want</span><input type="text" name="sectors_in"></label>
+      <label class="field"><span>Sectors you avoid</span><input type="text" name="sectors_out"></label>
+      <label class="field"><span>Your thesis <small>(what you believe that others may not)</small></span><textarea name="thesis"></textarea></label>
+      <label class="field"><span>Dealbreakers <small>(one per line; a deck that hits one is paused before the costly research)</small></span><textarea name="dealbreakers"></textarea></label>
+      <label class="field"><span>Portfolio companies <small>(one per line, as Name: what it does)</small></span><textarea name="portfolio"></textarea></label>
+      <fieldset id="frameworks"><legend>How do you want deals scored?</legend></fieldset>
+      <label class="field" id="ownbox" hidden><span>How you evaluate deals</span><textarea name="own_text"></textarea></label>
+      <fieldset id="topbox" hidden><legend>What matters most? Pick up to two.</legend><div class="row" id="top"></div></fieldset>
+      <p class="muted">You can change what matters to you. Every claim still has to be backed by a source.</p>
+      <div class="actions"><button class="main" type="submit">Save</button> <button class="link" type="button" id="again">Read a website again</button></div>
+      <p class="message" id="profilemessage" role="status"></p>
+    </form>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TEXT = ["investor", "investor_type", "stage", "cheque_size", "geography", "sectors_in", "sectors_out", "thesis"];
+const COMPANY = { Strong: ["Strong", "good"], Promising: ["Promising, unproven", "watch"], Unproven: ["Unproven", "watch"], Weak: ["Weak", "bad"] };
+const FIT = { "Fits": "good", "Partly fits": "watch", "Doesn't fit": "bad" };
+let busy = false, state = null, editing = false, ready = false;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;   // textContent, so text from a deck or website can never run as code
+  return node;
+}
+
+async function call(url, options) {
+  try {
+    return await (await fetch(url, options)).json();
+  } catch {
+    return { error: "First Look isn't running. Double-click Start First Look to open it again." };
+  }
+}
+
+/* Which part of the page to show: setup until there is a profile, then decks. */
+function show() {
+  const setup = editing || !state.profile;
+  $("setup").hidden = !setup;
+  $("work").hidden = setup;
+  $("fund").hidden = !state.profile;
+  // The payment box (and its API key field) must be reachable during setup too: reading a website needs it.
+  const box = $("settings"), place = setup ? $("setup") : document.querySelector(".right-side");
+  if (box.parentNode !== place) place.insertBefore(box, setup ? $("investtitle") : place.firstChild);
+  box.classList.toggle("card", setup);
+  const only = !state.settings.plan_choice;   // API key only: setup is two numbered steps
+  $("paytitle").textContent = !only ? "How should this run?" : setup ? "1. Add your Anthropic API key" : "Your Anthropic API key";
+  $("investtitle").textContent = only ? "2. How you invest" : "How you invest";
+}
+
+/* How runs are paid for. A second way to pay is offered only if the server sends one. */
+function chosenPay() { return (document.querySelector("[name=billing]:checked") || { value: "api" }).value; }
+function choice(value, title, note) {
+  const label = el("label", "choice"), radio = el("input"), text = el("span");
+  radio.type = "radio"; radio.name = "billing"; radio.value = value;
+  radio.onchange = () => {
+    toggleKey();
+    if (value === "subscription" || state.settings.key_saved) savePayment();
+    else $("saved").textContent = "Paste a key, then save it.";
+  };
+  text.append(el("b", "", title), el("small", "", note));
+  label.append(radio, text);
+  return label;
+}
+function fillPayment() {
+  const s = state.settings;
+  if (s.plan_choice && !$("choices").querySelector("input")) {
+    $("choices").append(choice("subscription", ...s.plan_choice), choice("api", "An API key", "About $3 a deck, stops at $5. The only option in copies you share."));
+    $("choices").hidden = false;
+  }
+  if (s.plan_choice) document.querySelector(`[name=billing][value=${s.billing}]`).checked = true;
+  $("keynote").textContent = (s.key_saved ? "A key is saved. Type a new one only to replace it. " : "About $3 a deck. Each run stops at about $5. Add credit and set a monthly spend limit first. ")
+    + "Your key is saved only on this Mac, and is sent only to Anthropic.";
+  toggleKey();
+}
+function toggleKey() { $("keybox").hidden = chosenPay() !== "api"; }
+async function savePayment() {
+  $("saved").textContent = "Saving";
+  const body = new FormData($("settings"));
+  body.set("billing", chosenPay());
+  const data = await call("/settings", { method: "POST", body });
+  $("saved").textContent = data.error || "Saved";
+  if (!data.error) $("key").value = "";
+  await refresh();
+  if (!data.error) fillPayment();
+}
+$("settings").onsubmit = event => { event.preventDefault(); savePayment(); };
+
+/* Profile */
+function criteriaFor(name) {
+  if (name === "Your own") return ((state.profile || {}).own_criteria || []).map(c => c.name);
+  return name ? state.frameworks[name].criteria : [];
+}
+function chosen() { return (document.querySelector("[name=framework]:checked") || {}).value; }
+function showTop(selected = []) {
+  const names = criteriaFor(chosen());
+  $("ownbox").hidden = chosen() !== "Your own";
+  $("topbox").hidden = !names.length;
+  $("top").replaceChildren(...names.map(name => {
+    const label = el("label", "pick"), box = el("input");
+    box.type = "checkbox"; box.name = "top"; box.value = name; box.checked = selected.includes(name);
+    box.onchange = () => { if (document.querySelectorAll("[name=top]:checked").length > 2) box.checked = false; };
+    label.append(box, el("span", "", name));
+    return label;
+  }));
+}
+function fillProfile(p, title, note) {
+  const form = $("profile");
+  for (const name of TEXT) form.elements[name].value = p[name] || "";
+  form.elements.dealbreakers.value = (p.dealbreakers || []).join("\n");
+  form.elements.portfolio.value = (p.portfolio || []).map(c => c.what ? `${c.name}: ${c.what}` : c.name).join("\n");
+  form.elements.own_text.value = p.own_text || "";
+  for (const radio of document.querySelectorAll("[name=framework]")) radio.checked = radio.value === p.framework;
+  showTop(p.top_criteria);
+  $("profiletitle").textContent = title;
+  $("found").textContent = note;
+  $("profilemessage").textContent = "";
+  form.hidden = false;
+  $("read").hidden = true;
+}
+function buildFrameworks() {
+  for (const [name, f] of Object.entries(state.frameworks)) {
+    const label = el("label", "pick"), radio = el("input"), text = el("span", "", name + " ");
+    radio.type = "radio"; radio.name = "framework"; radio.value = name; radio.onchange = () => showTop();
+    text.append(el("span", "muted", `(${f.explanation})`));
+    label.append(radio, text);
+    $("frameworks").append(label);
+  }
+}
+$("read").onsubmit = async event => {
+  event.preventDefault();
+  const button = event.submitter;
+  button.disabled = true;
+  $("readmessage").textContent = "Reading. This takes about a minute.";
+  const data = await call("/profile/read", { method: "POST", body: new FormData(event.target) });
+  button.disabled = false;
+  $("readmessage").textContent = data.error || "";
+  if (data.error) return;
+  const from = data.pages.length ? `We read ${data.pages.length} page${data.pages.length > 1 ? "s" : ""} of your site. ` : "";
+  const failed = data.site_failed ? "Your website couldn't be read, so this comes from your notes. " : "";
+  fillProfile(data.draft, "Is this right?", from + failed + "Correct anything that's wrong. Blank means we didn't find it.");
+};
+$("skip").onclick = () => fillProfile({}, "How you invest", "Fill in what you can. Only the scoring choice is required.");
+$("again").onclick = () => { $("profile").hidden = true; $("read").hidden = false; };
+$("profile").onsubmit = async event => {
+  event.preventDefault();
+  const form = event.target, button = event.submitter;
+  const lines = name => form.elements[name].value.split("\n").map(x => x.trim()).filter(Boolean);
+  const body = Object.fromEntries(TEXT.map(name => [name, form.elements[name].value.trim()]));
+  body.dealbreakers = lines("dealbreakers");
+  body.portfolio = lines("portfolio").map(line => {
+    const [name, ...what] = line.split(":");
+    return { name: name.trim(), what: what.join(":").trim() };
+  });
+  body.framework = chosen();
+  body.own_text = form.elements.own_text.value.trim();
+  body.top_criteria = [...document.querySelectorAll("[name=top]:checked")].map(x => x.value);
+  if (!body.framework) { $("profilemessage").textContent = "Choose how you want deals scored."; return; }
+  const newOwn = body.framework === "Your own" && body.own_text !== (state.profile || {}).own_text;
+  button.disabled = true;
+  $("profilemessage").textContent = newOwn ? "Turning your description into criteria." : "Saving";
+  const data = await call("/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  button.disabled = false;
+  $("profilemessage").textContent = data.error || "";
+  if (data.error) return;
+  editing = newOwn;   // let them see new criteria and pick what matters most
+  await refresh();
+  if (newOwn) fillProfile(data.profile, "Your criteria", "We'll score on: " + data.profile.own_criteria.map(c => c.name).join(", ") + ". Pick what matters most, then save.");
+};
+$("editprofile").onclick = () => {
+  editing = true;
+  fillProfile(state.profile, "How you invest", "New decks use your changes. For a finished one, click \"Check the fit again\".");
+  show();
+};
+
+/* Recent decks */
+function card(deck) {
+  const box = el("div", "recent"), actions = el("div", "actions");
+  const name = el(deck.has_result ? "a" : "span", "name", deck.name);
+  if (deck.has_result) name.href = `/outputs/${deck.slug}/result.html`;
+  box.append(name);
+  const badges = el("div", "badges");
+  if (deck.has_result && deck.company) {
+    const [label, tone] = COMPANY[deck.company] || [deck.company, ""];
+    badges.append(el("span", "badge " + tone, label), el("span", "badge " + (FIT[deck.fit] || ""), deck.fit));
+  }
+  const status = { running: "Working", stopped: "Stopped", paused: "Paused" }[deck.state];
+  if (status) badges.append(el("span", "badge", status));
+  if (deck.state === "done" && !deck.has_result) badges.append(el("span", "badge", "Made in the old format"));
+  box.append(badges);
+  if (deck.billed) box.append(el("p", "detail", deck.billed));
+  const old = deck.state === "done" && !deck.has_result;
+  if (deck.detail && !old) box.append(el("p", "detail" + (deck.state === "running" ? "" : " warn"), deck.detail));
+  const done = deck.has_result ? "Check the fit again" : "Remake in the new format";
+  const next = { stopped: "Continue from where it stopped", paused: "Continue anyway", done }[deck.state];
+  if (next && !busy) {
+    const button = el("button", "link", next);
+    button.type = "button";
+    button.onclick = () => send(`/resume/${deck.slug}`);
+    actions.append(button);
+    box.append(actions);
+  }
+  return box;
+}
+async function refresh() {
+  const data = await call("/decks");
+  if (data.error) { $("message").textContent = data.error; return; }
+  state = data;
+  busy = data.busy;
+  if (!ready) { ready = true; buildFrameworks(); fillPayment(); }
+  if (data.profile) $("chip").textContent = `${data.profile.investor || "Your fund"} · scored on ${data.profile.framework}`;
+  $("drop").classList.toggle("off", busy);
+  $("file").disabled = busy;
+  $("prompt").textContent = busy ? "Working on a deck. Add another when it finishes." : "Drop a pitch deck PDF here";
+  $("decks").replaceChildren(...(data.decks.length ? data.decks.map(card) : [el("p", "muted", "No decks yet.")]));
+  show();
+}
+async function send(url, body) {
+  $("message").textContent = "";
+  const data = await call(url, { method: "POST", body });
+  if (data.error) $("message").textContent = data.error;
+  refresh();
+}
+function upload(file) {
+  if (busy || !file || $("work").hidden) return;
+  const form = new FormData();
+  form.append("deck", file);
+  send("/upload", form);
+}
+$("file").onchange = event => { upload(event.target.files[0]); event.target.value = ""; };
+for (const type of ["dragover", "dragleave", "drop"]) {
+  document.addEventListener(type, event => {
+    if ($("work").hidden) return;
+    event.preventDefault();
+    $("drop").classList.toggle("over", type === "dragover");
+    if (type === "drop") upload(event.dataTransfer.files[0]);
+  });
+}
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>
